@@ -438,8 +438,10 @@ func buildRoom(_ w: World, _ att: RealityViewAttachments) -> Entity {
     func title(_ s: String, _ p: SIMD3<Float>, yaw: Float) {
         let t = label(s, size: 0.14, color: UIColor(white: 0.25, alpha: 1)); t.position = p; t.orientation = rot(yaw, [0, 1, 0]); root.addChild(t)
     }
-    title("Chandeliers", [0, 2.68, -3.94], yaw: 0); title("Corkboard", [-3.94, 2.68, 1.5], yaw: .pi / 2)
-    title("Media Stage", [3.94, 2.68, 0], yaw: -.pi / 2); title("View Navigator", [0, 2.68, 3.94], yaw: .pi)
+    title("Chandeliers", [0, 2.68, -3.94], yaw: 0);
+    title("Corkboard", [-3.94, 2.68, 0], yaw: .pi / 2)  //changed Z from 1.5 to 0
+    title("Media Stage", [3.94, 2.68, 0], yaw: -.pi / 2);
+    title("View Navigator", [0, 2.68, 3.94], yaw: .pi)
 
     // Chandeliers function: green NW, blue NE, list screen and legend on the north wall
     root.addChild(buildChandelier(w.green, w, color: greenUI, name: "green", pos: [-2.4, 2.8, -2.4]))
@@ -447,8 +449,8 @@ func buildRoom(_ w: World, _ att: RealityViewAttachments) -> Entity {
     if let e = att.entity(for: "list") { place(e, pts: 1280, meters: 1.9); e.position = [0, 1.75, -3.94]; root.addChild(e) }
     let legend = buildLegend(w); legend.position = [0, 2.38, -3.94]; root.addChild(legend)
 
-    // Corkboard function (west wall, toward the south end)
-    let board = buildCorkboard(w); board.position = [-3.95, 1.5, 1.5]; board.orientation = rot(.pi / 2, [0, 1, 0]); root.addChild(board)
+    // Corkboard function (west wall, (Z=1.5 to move it toward the south end))
+    let board = buildCorkboard(w); board.position = [-3.95, 1.5, 0]; board.orientation = rot(.pi / 2, [0, 1, 0]); root.addChild(board)
 
     // Media Stage function (east wall)
     let screen = box([2.0, 1.15, 0.05], .black, at: [3.95, 1.5, 0]); screen.orientation = rot(-.pi / 2, [0, 1, 0])
@@ -461,10 +463,10 @@ func buildRoom(_ w: World, _ att: RealityViewAttachments) -> Entity {
         g.name = name; g.position = [x, 1.4, 3.0]; g.orientation = rot(.pi, [0, 1, 0]); root.addChild(g)
     }
 
-    // One drafting table per wall, named for its function
+    // One drafting table per wall, named for its function - 2nd row is corkboard table - it had Z=1.5
     let d = Settings.tableDistance
     root.addChild(buildTable(at: [0, 0, -d], yaw: 0, surface: att.entity(for: "tableN")))
-    root.addChild(buildTable(at: [-d, 0, 1.5], yaw: .pi / 2, surface: att.entity(for: "tableW")))
+    root.addChild(buildTable(at: [-d, 0, 0], yaw: .pi / 2, surface: att.entity(for: "tableW")))
     root.addChild(buildTable(at: [d, 0, 0], yaw: -.pi / 2, surface: att.entity(for: "tableE")))
     root.addChild(buildTable(at: [0, 0, d], yaw: .pi, surface: att.entity(for: "tableS")))
     return root
